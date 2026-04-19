@@ -1,0 +1,42 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  --naija-green: #008751;
+  --naija-dark: #003d24;
+  --naija-gold: #c69749;
+  --naija-cream: #f7f3ea;
+}
+
+html, body { background: var(--naija-cream); color: #0f1d16; }
+
+@layer components {
+  .btn {
+    @apply inline-flex items-center justify-center gap-2 rounded-full px-5 py-3 text-sm font-semibold transition shadow-sm;
+  }
+  .btn-primary { @apply btn bg-naija-green text-white hover:bg-naija-dark; }
+  .btn-ghost   { @apply btn bg-white/80 text-naija-dark hover:bg-white border border-naija-dark/10; }
+  .btn-gold    { @apply btn bg-naija-gold text-naija-dark hover:brightness-95; }
+  .card        { @apply bg-white rounded-2xl border border-black/5 shadow-sm; }
+  .chip        { @apply inline-flex items-center gap-1.5 rounded-full bg-naija-green/10 text-naija-dark px-3 py-1 text-xs font-medium; }
+  .stat        { @apply card p-5 flex flex-col gap-1; }
+  .kpi-num     { @apply text-3xl font-semibold text-naija-dark; }
+  .label-xs    { @apply text-[11px] uppercase tracking-wider text-naija-dark/60 font-semibold; }
+  .divider     { @apply h-px bg-naija-dark/10; }
+  .table th    { @apply text-left text-xs uppercase tracking-wider text-naija-dark/60 font-semibold px-4 py-3 bg-naija-cream border-b border-naija-dark/10; }
+  .table td    { @apply px-4 py-3 border-b border-naija-dark/5 text-sm; }
+}
+
+.timeline-dot::before {
+  content: "";
+  position: absolute;
+  left: -5px; top: 6px;
+  width: 10px; height: 10px; border-radius: 999px;
+  background: var(--naija-green);
+  box-shadow: 0 0 0 3px rgba(0,135,81,0.15);
+}
+.timeline-dot.pending::before { background: #c9c2b2; box-shadow: 0 0 0 3px rgba(0,0,0,0.04); }
+.timeline-dot.active::before  { background: var(--naija-gold); box-shadow: 0 0 0 3px rgba(198,151,73,0.25); animation: pulse 1.8s ease-in-out infinite; }
+
+@keyframes pulse { 0%,100% { transform: scale(1); } 50% { transform: scale(1.25); } }
